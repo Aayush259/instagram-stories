@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+body {
+  overflow: hidden;
+}
+
+button {
+  cursor: pointer;
+}

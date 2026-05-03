@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "url": "https://picsum.photos/seed/story1/400/700",
+        "description": "This is the first story."
+    },
+    {
+        "id": 2,
+        "url": "https://picsum.photos/seed/story2/400/700",
+        "description": "This is the second story."
+    },
+    {
+        "id": 3,
+        "url": "https://picsum.photos/seed/story3/400/700",
+        "description": "This is the third story."
+    }
+]
