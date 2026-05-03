@@ -14,12 +14,14 @@ function App() {
     const [activeIndex, setActiveIndex] = useState<number | null>(0);
     const [paused, setIsPaused] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(true);
+    const [imageLoading, setImageLoading] = useState<boolean>(true);
     const [isFinished, setIsFinished] = useState<boolean>(false);
     const pressStartTime = useRef<number>(0);
 
     const nextStory = () => {
         if (activeIndex === null) return;
         if (activeIndex < stories.length - 1) {
+            setImageLoading(true);
             setActiveIndex(activeIndex + 1);
             setPercentage(0);
         } else {
@@ -30,11 +32,13 @@ function App() {
 
     const prevStory = () => {
         if (activeIndex === null) {
+            setImageLoading(true);
             setActiveIndex(stories.length - 1);
             setPercentage(0);
             return;
         }
         if (activeIndex > 0) {
+            setImageLoading(true);
             setActiveIndex(activeIndex - 1);
             setPercentage(0);
         } else {
@@ -82,7 +86,7 @@ function App() {
     }, []);
 
     useEffect(() => {
-        if (stories.length === 0 || activeIndex === null || paused || isFinished) return;
+        if (stories.length === 0 || activeIndex === null || paused || isFinished || imageLoading) return;
 
         let animationFrameId: number;
         const duration = 5000;
@@ -118,7 +122,7 @@ function App() {
                 cancelAnimationFrame(animationFrameId);
             }
         };
-    }, [stories, activeIndex, paused, isFinished]);
+    }, [stories, activeIndex, paused, isFinished, imageLoading]);
 
     useEffect(() => {
         if (percentage >= 100) {
@@ -150,10 +154,18 @@ function App() {
                 <StoryHeader />
 
                 <div className="flex-grow flex items-center justify-center py-4 overflow-hidden relative">
+                    {imageLoading && !isFinished && (
+                        <div className="absolute inset-0 flex items-center justify-center z-10">
+                            <div className="animate-spin rounded-full h-8 w-8 border-2 border-white/20 border-t-white"></div>
+                        </div>
+                    )}
+
                     <img
+                        key={activeIndex} // Key helps React reset image state on index change
                         src={stories[activeIndex || 0].url}
                         alt={stories[activeIndex || 0].description}
-                        className="max-w-full max-h-full object-contain"
+                        className={`max-w-full max-h-full object-contain transition-opacity duration-300 ${imageLoading ? 'opacity-0' : 'opacity-100'}`}
+                        onLoad={() => setImageLoading(false)}
                     />
 
                     {isFinished && (
@@ -164,6 +176,7 @@ function App() {
                                     setIsFinished(false);
                                     setActiveIndex(0);
                                     setPercentage(0);
+                                    setImageLoading(true);
                                 }}
                                 className="bg-white text-black px-8 py-2.5 rounded-full font-bold shadow-xl active:scale-95 transition-all hover:bg-gray-100"
                             >
