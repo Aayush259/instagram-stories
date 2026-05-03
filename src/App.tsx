@@ -18,6 +18,7 @@ function App() {
     const [isFinished, setIsFinished] = useState<boolean>(false);
     const pressStartTime = useRef<number>(0);
 
+    // Move to next story
     const nextStory = () => {
         if (activeIndex === null) return;
         if (activeIndex < stories.length - 1) {
@@ -30,6 +31,7 @@ function App() {
         }
     };
 
+    // Move to previous story
     const prevStory = () => {
         if (activeIndex === null) {
             setImageLoading(true);
@@ -46,6 +48,7 @@ function App() {
         }
     };
 
+    // Handle click navigation
     const handleNavigation = (e: React.MouseEvent) => {
         const duration = Date.now() - pressStartTime.current;
         if (duration > 200) return;
@@ -59,15 +62,18 @@ function App() {
         }
     };
 
+    // Pause story
     const handleMouseDown = () => {
         pressStartTime.current = Date.now();
         setIsPaused(true);
     };
 
+    // Resume story
     const handleMouseUp = () => {
         setIsPaused(false);
     };
 
+    // Fetch stories from json file
     useEffect(() => {
         const fetchStories = async () => {
             try {
@@ -85,6 +91,7 @@ function App() {
         fetchStories();
     }, []);
 
+    // Handle progress bar animation
     useEffect(() => {
         if (stories.length === 0 || activeIndex === null || paused || isFinished || imageLoading) return;
 
